@@ -1,0 +1,52 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+
+\definecolor{aliceblue}{RGB}{45,96,143}
+\definecolor{boborange}{RGB}{181,91,42}
+\definecolor{canvasbg}{RGB}{250,250,249}
+
+\newcommand{\partycard}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[canvasbg] (0,0) rectangle (110,155);
+    \draw[draw=#3,line width=1.35bp,rounded corners=9bp,fill=#3!4!canvasbg]
+      (4,4) rectangle (106,151);
+
+    % Original line-art avatar drawn entirely in TikZ.
+    \filldraw[fill=#3!14,draw=#3,line width=1.35bp]
+      (55,103) circle (18bp);
+    \filldraw[fill=#3!10,draw=#3,line width=1.35bp,rounded corners=15bp]
+      (25,42) .. controls (27,72) and (40,82) .. (55,82)
+      .. controls (70,82) and (83,72) .. (85,42) -- cycle;
+    \draw[draw=#3,line width=1.35bp,line cap=round]
+      (43,104) .. controls (47,108) and (51,108) .. (55,104)
+      .. controls (59,108) and (63,108) .. (67,104);
+    \fill[#3] (49,109) circle (1.5bp);
+    \fill[#3] (61,109) circle (1.5bp);
+    \draw[draw=#3,line width=1.15bp,line cap=round]
+      (48,96) .. controls (52,92) and (58,92) .. (62,96);
+    \draw[draw=#3,line width=1.2bp]
+      (55,82) -- (55,50);
+    \node[text=#3,font=\fontsize{15}{17}\selectfont\bfseries]
+      at (55,23) {#4};
+  \end{scope}%
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp]
+  \path[use as bounding box] (0,0) rectangle (1400,696);
+
+  % Remove the previous raster character artwork. The coordinates match the
+  % fixed 1400 x 696 animation canvas and remain unchanged in every frame.
+  \fill[canvasbg] (0,255) rectangle (180,630);
+  \fill[canvasbg] (1215,35) rectangle (1400,365);
+
+  \begin{scope}[shift={(10,330)},scale=1.35]
+    \partycard{0}{0}{aliceblue}{Alice}
+  \end{scope}
+  \begin{scope}[shift={(1235,90)},scale=1.35]
+    \partycard{0}{0}{boborange}{Bob}
+  \end{scope}
+\end{tikzpicture}
+\end{document}
