@@ -6,4 +6,4 @@ related_posts: false
 featured: true
 ---
 
-Presented a talk at IBM Research on recent progress on decoding classical codes on classical quantum channels  <a href="https://drive.google.com/file/d/19V20yZohpZ1Ywr_Cb9vmexE0BQdNUMwN/view?usp=sharing"> Slides</a>
+Presented a talk at IBM Research on recent progress on decoding classical codes on classical quantum channels  <a href="{{ '/assets/files/slides_and_resources/Coding_for_CQ_Channels_Slides.pdf' | relative_url }}"> Slides</a>
